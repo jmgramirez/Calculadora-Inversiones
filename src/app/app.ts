@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Encabezado } from "./encabezado/encabezado";
+import { IngresoUsuarioComponent } from "./ingreso-usuario.component/ingreso-usuario.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Encabezado, IngresoUsuarioComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

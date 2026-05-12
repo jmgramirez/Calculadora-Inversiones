@@ -1,0 +1,58 @@
+<form (ngSubmit)="calcularInversion()">
+    <div class="grupo-entrada">
+        <p>
+            <label for="inversion-inicial">Inversión Inicial:</label>
+            <input type="number" id="inversion-inicial" [(ngModel)]="inversiones.inversionInicial" name="inversionInicial">
+        </p>
+        <p>
+            <label for="inversion-anual">Inversión Anual:</label>
+            <input type="number" id="inversion-anual" [(ngModel)]="inversiones.inversionAnual" name="inversionAnual">
+        </p>
+    </div>
+    <div class="grupo-entrada">
+        <p>
+            <label for="rendimiento-esperado">Tasa de retorno esperada:</label>
+            <input type="number" id="rendimiento-esperado" [(ngModel)]="inversiones.rendimiento" name="rendimiento">
+        </p>
+        <p>
+            <label for="duracion">Duración:</label>
+            <input type="number" id="duracion" [(ngModel)]="inversiones.duracion" name="duracion">
+        </p>
+    </div>
+    <p>
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+
+    </p>
+</form>
+
+@if (datosAnuales.length <= 0) {
+    <p>Por favor, ingrese los datos de la inversión.</p>
+} @else {
+    <table>
+    <thead>
+        <tr>
+            <th>Año</th>
+            <th>Interés</th>
+            <th>Valor Final del Año</th>
+            <th>Inversión Anual</th>
+            <th>Interés Total</th>
+            <th>Monto Total Invertido</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (dato of datosAnuales; track $index) {
+            <tr>
+                <td>{{ dato.anio }}</td>
+                <td>{{ dato.interes | number:'1.2-2' }}</td>
+                <td>{{ dato.valorFinalAnio | number:'1.2-2' }}</td>
+                <td>{{ dato.inversionAnual | number:'1.2-2' }}</td>
+                <td>{{ dato.interesTotal | number:'1.2-2' }}</td>
+                <td>{{ dato.montoTotalInvertido | number:'1.2-2' }}</td>
+            </tr>
+
+        }
+    </tbody>
+</table>
+
+}
+
